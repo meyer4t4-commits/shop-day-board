@@ -1,0 +1,65 @@
+# Shop Day Board: Turning Scattered Shop Requests Into One Phone-First Queue on AWS Amplify
+
+**Category:** `#commercial-potential`  
+**Live App:** `[LIVE_AMPLIFY_URL_AFTER_DEPLOY]`  
+**GitHub Repository:** `[PUBLIC_GITHUB_REPO_URL]`  
+**Demo Video:** `[PUBLIC_YOUTUBE_VIDEO_URL]`
+
+---
+
+## The Problem: Independent Shop Owners Don't Sit at a Desk
+
+If you run an independent barbershop, tailoring studio, or neighborhood repair shop, your hands are full all day. Customers are sitting in your chair or standing at the counter. Meanwhile, new business arrives from four different places at once: a missed phone call with a 30-second voicemail, an SMS asking if a stylist is free after 2:30 PM, a website contact form, and a walk-in booking request.
+
+Because there is no receptionist sitting in front of a desktop CRM, those requests live in separate inboxes and sticky notes beside the register. By the time the owner sweeps up at 6:30 PM, a customer who asked for a 3:00 PM slot at noon has already booked somewhere else.
+
+**Shop Day Board** was built for that exact person: the owner of an independent local shop who needs to answer every request in under ten seconds from their phone between appointments.
+
+## What Shop Day Board Does
+
+Shop Day Board brings every incoming request into a single queue sorted by how long the customer has been waiting:
+
+1. **Today Queue:** Incoming booking requests, SMS threads, call-back notes, and website form submissions sit in one unified list with clear wait-time badges.
+2. **Pre-Written Next Step:** Opening any request shows the customer's message history alongside open chair slots for the day. Tapping an open slot automatically drafts a concise, friendly reply with the exact time, chair, and staff member — ready to edit or confirm with one tap.
+3. **Live Revenue & Chair Utilization:** Booking a slot immediately updates the shop's daily revenue progress bar, chair utilization percentage, and per-chair schedule grid.
+4. **Shift Handoff Notes:** Morning, afternoon, and closing staff leave tagged notes (supplies, timing flex, equipment heads-up) right beside the schedule.
+5. **Public "Request a Time" Form:** Judges and customers can submit a new sample request directly from the Customer Form tab and watch it land at the top of the owner's Today Queue immediately.
+
+To keep the public demo safe and transparent, every customer, phone number, and shop detail (`Cedar Street Grooming`) is clearly labeled synthetic sample data, and demo mode never sends real SMS messages or phone calls.
+
+## Architecture on AWS Amplify Gen 2
+
+Shop Day Board is structured cleanly for **AWS Amplify Gen 2**:
+
+- **Frontend:** React 19 + TypeScript + Vite static single-page app deployed via `amplify.yml` on AWS Amplify Hosting.
+- **Backend (`amplify/`):**
+  - `amplify/auth/resource.ts`: Email-based owner authentication so each shop owner signs into their own workspace.
+  - `amplify/data/resource.ts`: Typed Amplify Data models for `ShopRequest`, `TimeSlot`, `ShiftNote`, and `ActivityEvent`. Row-level authorization rules ensure owners only read and update their own shop data, while public guests are granted `create`-only access on `ShopRequest` to power the customer booking form.
+- **Zero-Cost Reply Helper:** Instead of paying per-token API fees to draft simple appointment replies, the reply generator combines deterministic templates with live open-slot data. Replies are instant, predictable, and free.
+- **Local Demo Fallback:** When run locally without cloud credentials, the persistence service falls back cleanly to `localStorage` with one-click sample data reset so anyone cloning the repo can test the full workflow in seconds.
+
+## The "Aha" Moment
+
+The biggest turning point during the build was realizing how much friction disappears when **slot selection drives the reply text**. In an early draft, the chair schedule and the reply box were separate tabs — which meant the owner still had to remember which chair was open at 2:45 PM and type it out on a phone keyboard. Wiring the open-slot chips directly into the reply composer turned a 60-second typing chore into two taps: tap `2:45 PM · Chair 2`, tap `Book Selected Slot`. That single interaction is what makes a phone-first board actually usable between customers.
+
+## Tip That Helped Most
+
+Defining authorization boundaries directly in `amplify/data/resource.ts` — specifically pairing `allow.owner()` with `allow.guest().to(["create"])` on `ShopRequest` — eliminated the need to write a custom API Gateway endpoint or separate Lambda just to accept public customer inquiries. Pairing that schema with the AWS Agent Toolkit Amplify skill keeps local testing and cloud deployment aligned from day one.
+
+## What I Learned & What I Would Do Differently
+
+Keeping the state transitions pure and unit-tested (`boardStore.ts` + Vitest) made it effortless to keep the KPI cards, chair schedule, and request queue in lockstep without UI drift. If I expand this beyond the hackathon, I would add optional SMS carrier webhooks (opt-in per shop) and a printed end-of-day closeout sheet for shops that still reconcile cash drawers on paper.
+
+## Running Cost Breakdown ($0/Month on Amplify Basic)
+
+Shop Day Board is designed from the ground up to stay inside the **$0 AWS Amplify Basic tier**:
+
+| Component | Service / Tier | Monthly Cost |
+|---|---|---|
+| Static Frontend Hosting & CDN | AWS Amplify Hosting (Basic Tier) | **$0.00** |
+| Owner Auth & Data API | AWS Amplify Gen 2 Auth + Data (Free Tier limits) | **$0.00** |
+| Reply Drafting Engine | Deterministic template + slot logic (no LLM API calls) | **$0.00** |
+| Demo Notifications | Simulated local log (no SMS/voice carrier fees) | **$0.00** |
+| **Total Operating Cost** | | **$0.00 / month** |
+
+*(Note: Live console usage metrics will be verified and appended from the AWS Amplify Console after deployment on the Basic tier.)*
