@@ -47,6 +47,8 @@ npm run preview
 
 ## AWS Agent Toolkit + AWS Amplify Skill (Install Proof)
 
+### Installed
+
 The official install command (AWS docs, "Deploy with AI coding agents" and "Agent Toolkit for AWS" CLI guide) is:
 
 ```bash
@@ -72,6 +74,16 @@ $ aws agent-toolkit list-installed-skills
 ```
 
 The toolkit installs skills globally into the detected coding agent's config folder, not per project. The full command log, including the catalog lookup, the skill version (`v3`), the installed file count, and a checksum, is in [docs/agent-toolkit-proof.txt](./docs/agent-toolkit-proof.txt).
+
+### Used to refine and harden the app: commit `f40e262`
+
+The skill was installed after the first commit (`d8c057a`), so it was not part of the initial build. It was then read and applied in commit [`f40e262`](https://github.com/meyer4t4-commits/shop-day-board/commit/f40e262) (December 22, 2026), which made these changes from the `aws-amplify` v3 skill:
+
+- **Security headers (`customHttp.yml`).** SKILL.md, "Security Considerations" > "Web surface", says to set security headers (CSP, HSTS, X-Frame-Options) for the app. Added a root `customHttp.yml`, which Amplify Hosting applies on deploy, with a Content-Security-Policy limited to this origin plus the Google Fonts CSS and font hosts, `frame-ancestors 'none'`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, and `X-Content-Type-Options: nosniff`. `style-src` allows `'unsafe-inline'` because the React UI uses inline style attributes. These headers go live on the next Amplify Hosting deploy of `main`.
+- **Data authorization modes (`amplify/data/resource.ts`).** `gen2-data-schema.md` says the API key mode is only for models that use `allow.publicApiKey()`, and that owner rules take a `userPool` default. No model here uses `allow.publicApiKey()`, so the unused `apiKeyAuthorizationMode` block was removed and `userPool` stays the default. A comment records the skill's note that `allow.guest()` calls (the public request form) use the `identityPool` mode.
+- **Checked, no change needed:** `gen2-hosting.md` says a Vite app's `baseDirectory` must be `dist`, and `amplify.yml` already uses `dist`. The deep-link `spa_fallback` setting in `core-routes.md` is a Gen 3 `amplify.jsonc` option, and this app has no client-side routes, so it was not added.
+
+All changes are $0 on the Amplify Free/Basic tier. `npm test` passes 5/5 and `npm run build` succeeds.
 
 ## Deploying to AWS Amplify ($0 Basic Tier)
 

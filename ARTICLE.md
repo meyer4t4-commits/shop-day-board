@@ -63,7 +63,13 @@ $ aws agent-toolkit list-installed-skills
 }
 ```
 
-The install cost $0. The full log is committed in the repo at `docs/agent-toolkit-proof.txt`. Note: the skill was installed on December 22, 2026, after the first commit of this app, so it was not used during the initial build. Its Gen 2 guidance (`amplify/backend.ts`, `defineAuth`, Amplify Data authorization rules) is the reference for reviewing and extending the backend definitions in `amplify/`.
+The install cost $0. The full log is committed in the repo at `docs/agent-toolkit-proof.txt`. The skill was installed on December 22, 2026, after the first commit (`d8c057a`), so it was not part of the initial build. I then read the installed `aws-amplify` v3 skill and applied it in commit [`f40e262`](https://github.com/meyer4t4-commits/shop-day-board/commit/f40e262) to refine and harden the app:
+
+- **Security headers.** The skill's "Web surface" guidance says to set security headers such as CSP, HSTS, and X-Frame-Options. I added `customHttp.yml` at the repo root, which Amplify Hosting applies on deploy. It sets a Content-Security-Policy that only allows this origin plus the Google Fonts stylesheet and font hosts, blocks framing with `frame-ancestors 'none'` and `X-Frame-Options: DENY`, and adds `Referrer-Policy`, `Permissions-Policy`, and `X-Content-Type-Options`. The policy allows inline styles because the React UI uses inline style attributes.
+- **Data authorization modes.** The skill's Gen 2 data guide says API key authorization is only for models that use `allow.publicApiKey()`, and that owner rules should default to `userPool`. No model in Shop Day Board uses an API key, so I removed the unused `apiKeyAuthorizationMode` setting and kept `userPool` as the default. I also noted in the schema that guest creates from the public request form are authorized through the identity pool.
+- **Hosting check.** The skill says a Vite app's build output directory must be `dist`, which `amplify.yml` already uses, so no change was needed there.
+
+These changes cost nothing on the Amplify Free tier, and the test suite still passes 5/5.
 
 ## The "Aha" Moment
 
