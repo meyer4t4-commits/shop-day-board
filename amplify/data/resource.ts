@@ -71,9 +71,10 @@ export type Schema = ClientSchema<typeof schema>;
 export const data = defineData({
   schema,
   authorizationModes: {
+    // Signed-in owners use the user pool (recommended default for allow.owner()).
     defaultAuthorizationMode: "userPool",
-    apiKeyAuthorizationMode: {
-      expiresInDays: 30,
-    },
+    // No model uses allow.publicApiKey(), so no API key provider is configured.
+    // The public "Request a Time" form uses allow.guest(), which the skill notes
+    // is authorized through the identity pool (authMode: "identityPool") on the client call.
   },
 });

@@ -6,3 +6,4 @@ amplify_outputs.json
 .env.local
 *.log
 .DS_Store
+video-build/

@@ -1,0 +1,17 @@
+# Amplify Hosting custom response headers for Shop Day Board.
+# Amplify Hosting reads customHttp.yml from the repository root and applies it on the next deploy.
+# Follows the aws-amplify v3 skill guidance (SKILL.md, "Security Considerations" > "Web surface"):
+# set security headers (CSP, HSTS, X-Frame-Options) for the app.
+customHeaders:
+  - pattern: '**'
+    headers:
+      - key: 'Content-Security-Policy'
+        value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+      - key: 'X-Frame-Options'
+        value: 'DENY'
+      - key: 'Referrer-Policy'
+        value: 'strict-origin-when-cross-origin'
+      - key: 'Permissions-Policy'
+        value: 'camera=(), microphone=(), geolocation=()'
+      - key: 'X-Content-Type-Options'
+        value: 'nosniff'
