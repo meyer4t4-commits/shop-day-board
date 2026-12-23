@@ -11,7 +11,7 @@ Built for the **AWS "Amplify Your Ideas" Hackathon**. Category tag: `#commercial
 | Live App (AWS Amplify Hosting) | https://shop-day-board.amplify.app |
 | Public GitHub Repo | https://github.com/meyer4t4-commits/shop-day-board |
 | License | MIT (OSI-approved) — see [LICENSE](./LICENSE) |
-| Demo Video | **Demo Video:** `[PUBLIC_YOUTUBE_VIDEO_URL]` |
+| Demo Video | **Demo Video:** https://vimeo.com/1257477971 |
 | Category / Topic | `#commercial-potential` · `#aws-amplify` |
 
 ## What It Solves

@@ -4,7 +4,7 @@
 **Topic:** `#aws-amplify`  
 **Live App:** https://shop-day-board.amplify.app  
 **GitHub Repository:** https://github.com/meyer4t4-commits/shop-day-board  
-**Demo Video:** `[PUBLIC_YOUTUBE_VIDEO_URL]`  
+**Demo Video:** https://vimeo.com/1257477971  
 **License:** MIT (OSI-approved)
 
 ---
