@@ -1,0 +1,62 @@
+# AWS Agent Toolkit + aws-amplify skill: install proof
+
+Captured: 2026-12-22 19:45:43 EST (America/New_York). Cost: $0 (AWS CLI and the Agent Toolkit skill catalog are free; no AWS credentials configured on this machine).
+
+## Prerequisite: AWS CLI v2 (Agent Toolkit requires AWS CLI 2.35.0+)
+$ aws --version
+aws-cli/2.44.7 Python/3.14.10 Linux/6.12.115+ exe/x86_64.debian.13
+$ node --version
+v24.24.0
+
+## Before install
+$ aws agent-toolkit list-installed-skills   # run before add-skill
+{
+    "skills": []
+}
+
+## Skill lookup in the AWS Agent Toolkit catalog
+$ aws agent-toolkit search-skills --search-query amplify --region us-east-1
+{
+    "skills": [
+        {
+            "name": "aws-amplify",
+            "skillVersion": "v3",
+            "categories": [
+                "aws-core"
+            ]
+        }
+    ]
+}
+
+## Install the AWS Amplify skill
+$ aws agent-toolkit add-skill --skill-name aws-amplify --region us-east-1
+  Installed aws-amplify (v3) to Cursor — ~/.cursor/skills.
+
+## Verify
+$ aws agent-toolkit list-installed-skills
+{
+    "skills": [
+        {
+            "agent": "Cursor",
+            "name": "aws-amplify",
+            "path": "~/.cursor/skills/aws-amplify/SKILL.md"
+        }
+    ]
+}
+
+$ aws agent-toolkit get-skill-metadata --skill-name aws-amplify --region us-east-1   # version + file list (trimmed)
+{
+    "name": "aws-amplify",
+    "skillVersion": "v3",
+    "categories": [
+        "aws-core"
+    ]
+}
+files: 99 e.g. SKILL.md, references/access-control.md, references/agent-workflows.md, references/backend-add.md, references/backend-auth-config.md ...
+$ cat ~/.cursor/skills/aws-amplify/.aws-skill-metadata
+{"version": "v3"}
+
+$ find ~/.cursor/skills/aws-amplify -type f | wc -l
+100
+$ sha256sum ~/.cursor/skills/aws-amplify/SKILL.md
+14ff3d0279a0b3cd783ef6f13881cd97fbfe05a9ff7fe2bf0679a6974cfff551  ~/.cursor/skills/aws-amplify/SKILL.md

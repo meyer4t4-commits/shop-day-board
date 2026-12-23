@@ -1,9 +1,11 @@
 # Shop Day Board: Turning Scattered Shop Requests Into One Phone-First Queue on AWS Amplify
 
 **Category:** `#commercial-potential`  
-**Live App:** `[LIVE_AMPLIFY_URL_AFTER_DEPLOY]`  
-**GitHub Repository:** `[PUBLIC_GITHUB_REPO_URL]`  
-**Demo Video:** `[PUBLIC_YOUTUBE_VIDEO_URL]`
+**Topic:** `#aws-amplify`  
+**Live App:** https://shop-day-board.amplify.app  
+**GitHub Repository:** https://github.com/meyer4t4-commits/shop-day-board  
+**Demo Video:** `[PUBLIC_YOUTUBE_VIDEO_URL]`  
+**License:** MIT (OSI-approved)
 
 ---
 
@@ -38,6 +40,31 @@ Shop Day Board is structured cleanly for **AWS Amplify Gen 2**:
 - **Zero-Cost Reply Helper:** Instead of paying per-token API fees to draft simple appointment replies, the reply generator combines deterministic templates with live open-slot data. Replies are instant, predictable, and free.
 - **Local Demo Fallback:** When run locally without cloud credentials, the persistence service falls back cleanly to `localStorage` with one-click sample data reset so anyone cloning the repo can test the full workflow in seconds.
 
+## Built with the AWS Agent Toolkit Amplify Skill
+
+Following the hackathon requirement, the AWS Amplify skill from the AWS Agent Toolkit was installed with the official command from the AWS docs:
+
+```bash
+aws agent-toolkit add-skill --skill-name aws-amplify
+```
+
+```text
+  Installed aws-amplify (v3) to Cursor — ~/.cursor/skills.
+
+$ aws agent-toolkit list-installed-skills
+{
+    "skills": [
+        {
+            "agent": "Cursor",
+            "name": "aws-amplify",
+            "path": "~/.cursor/skills/aws-amplify/SKILL.md"
+        }
+    ]
+}
+```
+
+The install cost $0. The full log is committed in the repo at `docs/agent-toolkit-proof.txt`. Note: the skill was installed on December 22, 2026, after the first commit of this app, so it was not used during the initial build. Its Gen 2 guidance (`amplify/backend.ts`, `defineAuth`, Amplify Data authorization rules) is the reference for reviewing and extending the backend definitions in `amplify/`.
+
 ## The "Aha" Moment
 
 The biggest turning point during the build was realizing how much friction disappears when **slot selection drives the reply text**. In an early draft, the chair schedule and the reply box were separate tabs — which meant the owner still had to remember which chair was open at 2:45 PM and type it out on a phone keyboard. Wiring the open-slot chips directly into the reply composer turned a 60-second typing chore into two taps: tap `2:45 PM · Chair 2`, tap `Book Selected Slot`. That single interaction is what makes a phone-first board actually usable between customers.
@@ -62,4 +89,4 @@ Shop Day Board is designed from the ground up to stay inside the **$0 AWS Amplif
 | Demo Notifications | Simulated local log (no SMS/voice carrier fees) | **$0.00** |
 | **Total Operating Cost** | | **$0.00 / month** |
 
-*(Note: Live console usage metrics will be verified and appended from the AWS Amplify Console after deployment on the Basic tier.)*
+Verified live on AWS Amplify Hosting (`us-east-2`, Free/Basic tier, zero paid add-ons) at https://shop-day-board.amplify.app.
